@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vehicle rental</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-image: url(https://media.architecturaldigest.com/photos/66a914f1a958d12e0cc94a8e/16:9/w_1280,c_limit/DSC_5903.jpg);
+      background-repeat: no-repeat;
+      background-size: cover;
+      backdrop-filter: blur(5px);
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh; /* full height */
+      display: flex;
+      flex-direction: column; /* arrange header/content/footer vertically */
+    }
+
+    main {
+      flex: 1; /* pushes footer down */
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(42, 111, 55, 0.9);
+      padding: 1rem 2rem;
+      color: white;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 1rem;
+      font-weight: 500;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .toggle-link {
+      text-align: center;
+      margin-top: 1rem;
+      cursor: pointer;
+      color: #2a6f37;
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button.btn {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #2a6f37;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button.btn:hover {
+      background-color: #245b2f;
+    }
+
+    footer {
+      text-align: center;
+      padding: 5px;
+      margin: 0;
+      background-color: rgba(0,0,0,0.5);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  
+  <main>
+    <!-- Auth Forms -->
+    <section style="padding: 2rem;">
+      <h1 id="form-title" style="text-align: center; font-weight: 700;margin-bottom: 20px; font-size: 40px; color: white;">Create Your Account</h1>
+      <p id="form-desc" style="text-align: center; font-weight: 500; margin-bottom: 30px; color: white;">Join the platform to connect with Vehicles that you need!</p>
+
+      <div class="form-container">
+          
+        <!-- Sign Up Form -->
+        <form id="signup-form">
+          <label for="name">Full Name:</label>
+          <input type="text" id="name" name="name" required />
+          <label for="email-signup">Email:</label>
+          <input type="email" id="email-signup" name="email" required />
+
+          <label for="role">Role:</label>
+          <select id="role" name="role" required>
+            <option value="farmer">Owner</option>
+            <option value="worker">Customer</option>
+          </select>
+
+          <label for="password-signup">Password:</label>
+          <input type="password" id="password-signup" name="password" required />
+
+          <button class="btn" type="submit">Sign Up</button>
+        </form>
+
+        <!-- Log In Form -->
+        <form id="login-form" class="hidden">
+          <label for="email-login">Email:</label>
+          <input type="email" id="email-login" name="email" required />
+
+          <label for="password-login">Password:</label>
+          <input type="password" id="password-login" name="password" required />
+
+          <button class="btn" type="submit">Log In</button>
+        </form>
+
+        <!-- Toggle Link -->
+        <div class="toggle-link" onclick="toggleForm()">Already have an account? Log In</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Vehicle rental. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function toggleForm() {
+      const signupForm = document.getElementById('signup-form');
+      const loginForm = document.getElementById('login-form');
+      const toggleText = document.querySelector('.toggle-link');
+      const formTitle = document.getElementById('form-title');
+      const formDesc = document.getElementById('form-desc');
+
+      if (signupForm.classList.contains('hidden')) {
+        signupForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        toggleText.textContent = 'Already have an account? Log In';
+        formTitle.textContent = 'Create Your Account';
+        formDesc.textContent = 'Join the platform to connect with farmers and workers!';
+      } else {
+        signupForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        toggleText.textContent = 'Don\'t have an account? Sign Up';
+        formTitle.textContent = 'Welcome Back';
+        formDesc.textContent = 'Log in to your account';
+      }
+    }
+  </script>
+</body>
+</html>
